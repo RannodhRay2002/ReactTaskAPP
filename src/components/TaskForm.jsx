@@ -1,21 +1,22 @@
 import { useState } from "react";
 
 export default function TaskForm({ onAdd }) {
-  const [title, setTitle] = useState("");
+  const [text, setText] = useState("");
 
-  function submit(e) {
+  const handleSubmit = (e) => {
     e.preventDefault();
-    onAdd(title);
-    setTitle("");
-  }
+    onAdd(text);
+    setText(""); // clear only if successfully added
+  };
 
   return (
-    <form onSubmit={submit} className="task-form">
+    <form onSubmit={handleSubmit} className="task-form">
       <input
-        autoFocus
-        value={title}
-        onChange={e => setTitle(e.target.value)}
-        placeholder="Add a new task…"
+        type="text"
+        placeholder="Add a task..."
+        value={text}
+        onChange={(e) => setText(e.target.value)}
+        aria-label="Task text"
       />
       <button type="submit">Add</button>
     </form>
