@@ -9,10 +9,24 @@ export default function App() {
   });
   const [filter, setFilter] = useState("all"); // all | active | completed
   const [query, setQuery] = useState("");
+  const [isDarkMode, setIsDarkMode] = useState(() => {
+    const saved = localStorage.getItem("darkMode");
+    return saved ? JSON.parse(saved) : false;
+  });
 
   useEffect(() => {
     localStorage.setItem("tasks", JSON.stringify(tasks));
   }, [tasks]);
+
+  useEffect(() => {
+    localStorage.setItem("darkMode", JSON.stringify(isDarkMode));
+    const root = document.documentElement;
+    if (isDarkMode) {
+      root.classList.add("dark");
+    } else {
+      root.classList.remove("dark");
+    }
+  }, [isDarkMode]);
 
   const filtered = useMemo(() => {
     return tasks
@@ -49,6 +63,10 @@ export default function App() {
     setTasks(prev => prev.filter(t => !t.completed));
   }
 
+  function toggleDarkMode() {
+    setIsDarkMode(prev => !prev);
+  }
+
   const remaining = tasks.filter(t => !t.completed).length;
 
   return (
@@ -70,6 +88,10 @@ export default function App() {
           <button className={filter === "active" ? "active" : ""} onClick={() => setFilter("active")}>Active</button>
           <button className={filter === "completed" ? "active" : ""} onClick={() => setFilter("completed")}>Completed</button>
         </div>
+
+        <button className="theme-toggle" onClick={toggleDarkMode}>
+          {isDarkMode ? "☀️" : "🌙"}
+        </button>
       </div>
 
       <TaskList
