@@ -1,22 +1,21 @@
+// src/components/TaskForm.jsx
 import { useState } from "react";
 
 export default function TaskForm({ onAdd }) {
   const [text, setText] = useState("");
 
-  const handleSubmit = (e) => {
+  const submit = (e) => {
     e.preventDefault();
     onAdd(text);
-    setText(""); // clear only if successfully added
+    setText(""); // clear
   };
 
   return (
-    <form onSubmit={handleSubmit} className="task-form">
+    <form className="task-form" onSubmit={submit}>
       <input
-        type="text"
         placeholder="Add a task..."
         value={text}
         onChange={(e) => setText(e.target.value)}
-        aria-label="Task text"
       />
       <button type="submit">Add</button>
     </form>

@@ -4,6 +4,8 @@ import TaskList from "./components/TaskList.jsx";
 import "./App.css";
 
 export default function App() {
+  // Task = { id: number, text: string, completed: boolean }
+
   // Lazy init from localStorage with error fallback
   const [tasks, setTasks] = useState(() => {
     try {
@@ -19,7 +21,7 @@ export default function App() {
     localStorage.setItem("tasks", JSON.stringify(tasks));
   }, [tasks]);
 
-  // Add task (Stage 1: only Create; Update/Delete come in Stage 2)
+  // Create
   const addTask = (text) => {
     const trimmed = text.trim();
     if (!trimmed) return; // ignore empty
@@ -29,11 +31,39 @@ export default function App() {
     ]);
   };
 
+  // ✅ ADDITIONS FOR STAGE 2 (Toggle / Delete / Edit)
+
+  // Toggle complete
+  const toggleTask = (id) => {
+    setTasks((prev) =>
+      prev.map((t) => (t.id === id ? { ...t, completed: !t.completed } : t))
+    );
+  };
+
+  // Delete
+  const deleteTask = (id) => {
+    setTasks((prev) => prev.filter((t) => t.id !== id));
+  };
+
+  // Edit text
+  const editTask = (id, newText) => {
+    const trimmed = newText.trim();
+    if (!trimmed) return;
+    setTasks((prev) =>
+      prev.map((t) => (t.id === id ? { ...t, text: trimmed } : t))
+    );
+  };
+
   return (
     <div className="app">
       <h1>Task Tracker</h1>
       <TaskForm onAdd={addTask} />
-      <TaskList tasks={tasks} />
+      <TaskList
+        tasks={tasks}
+        onToggle={toggleTask}
+        onDelete={deleteTask}
+        onEdit={editTask}
+      />
     </div>
   );
 }
